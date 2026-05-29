@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bl7osu4cxbi8v"]
+
+[ext_resource type="PackedScene" uid="uid://bdb278nbl47xj" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://d2qis12jhj6lv" path="res://platform.tscn" id="2_0xm2m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
+normal = Vector2(-0.0043667704, -0.99999046)
+distance = -354.1823
+
+[node name="Main" type="Node2D" unique_id=385903204]
+
+[node name="Player" parent="." unique_id=1867480232 instance=ExtResource("1_ig7tw")]
+position = Vector2(488, 37)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=940624944]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=496655140]
+position = Vector2(25, 285)
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="Platform" parent="Ground" unique_id=178507680 instance=ExtResource("2_0xm2m")]
+position = Vector2(372, 529)
+
+[node name="Platform" parent="Ground/Platform" unique_id=713981904 instance=ExtResource("2_0xm2m")]
+position = Vector2(308, -152)
